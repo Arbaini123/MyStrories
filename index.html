@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Story: The Last Chapter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            background-color: #0d0d0d;
+            color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: linear-gradient(145deg, #141414, #1f1f1f);
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+            text-align: center;
+        }
+
+        /* Bagian Gambar / Visual Utama */
+        .visual-container {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+        }
+
+        .story-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(80%) contrast(120%) brightness(60%);
+            transition: all 0.5s ease;
+        }
+
+        .visual-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(13, 13, 13, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gembok-icon {
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.3);
+            text-shadow: 0 0 20px rgba(0,0,0,0.5);
+            animation: pulse 3s infinite;
+        }
+
+        /* Teks Cerita */
+        h1 {
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: #e0e0e0;
+            font-weight: 400;
+        }
+
+        .story-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #a0a0a0;
+            text-align: justify;
+            margin-bottom: 40px;
+        }
+
+        .story-text p {
+            margin-bottom: 15px;
+        }
+
+        /* Interaksi Tombol (Gimmick Broken Heart) */
+        .action-zone {
+            position: relative;
+            height: 60px;
+            margin-top: 20px;
+        }
+
+        .btn-unlock {
+            padding: 12px 35px;
+            background-color: transparent;
+            color: #888;
+            border: 1px solid #444;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Animasi gembok */
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.05); opacity: 0.6; }
+            100% { transform: scale(1); opacity: 0.3; }
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            h1 { font-size: 1.8rem; }
+            .visual-container { height: 220px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Visual Kehidupan Percintaan yang Habis & Tertutup -->
+        <div class="visual-container">
+            <!-- Menggunakan gambar siluet jendela/pintu melambangkan kesendirian -->
+            <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1000&auto=format&fit=cover" alt="Stale Love" class="story-image">
+            <div class="visual-overlay">
+                <div class="gembok-icon">🔒</div>
+            </div>
+        </div>
+
+        <h1>Habis di Kamu.</h1>
+        
+        <div class="story-text">
+            <p>Mereka bilang, waktu akan menyembuhkan segalanya. Namun mereka tidak paham bahwa ada beberapa jenis rasa yang hanya datang sekali seumur hidup. Bagiku, seluruh kapasitas untuk mencintai, mempercayai, dan menyerahkan hati, sudah sepenuhnya habis terpakai untuk satu orang. Kamu.</p>
+            <p>Ketika kamu melangkah pergi, kamu tidak hanya membawa dirimu, tetapi juga membawa kunci dari gerbang ini. Kini, tidak ada ruang tersisa untuk orang baru. Bukan karena tidak ada yang mencoba mengetuk, tapi karena di dalam sini, semuanya sudah selesai. Lembarannya telah habis, dan bukunya telah ditutup rapat.</p>
+        </div>
+
+        <!-- Bagian Interaktif: Tombol yang akan menghindar jika didekati -->
+        <div class="action-zone">
+            <button class="btn-unlock" id="unlockBtn">Buka Hati untuk yang Baru</button>
+        </div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('unlockBtn');
+        const container = document.querySelector('.action-zone');
+
+        // Efek psikologis: Tombol akan menghindar saat kursor mencoba mendekat (Hati tidak bisa dibuka lagi)
+        btn.addEventListener('mouseover', () => {
+            // Menghitung batas area acak agar tombol tidak keluar dari container
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = btn.getBoundingClientRect();
+
+            // Tentukan jarak lari tombol secara acak (kiri/kanan)
+            const randomX = Math.random() * 150 - 75; // Bergerak antara -75px sampai 75px
+            
+            btn.style.transform = `translateX(calc(-50% + ${randomX}px))`;
+            btn.style.color = '#ff4d4d';
+            btn.style.borderColor = '#ff4d4d';
+            btn.innerText = 'Akses Ditolak';
+        });
+
+        // Kembalikan teks saat kursor menjauh
+        btn.addEventListener('mouseleave', () => {
+            setTimeout(() => {
+                btn.innerText = 'Buka Hati untuk yang Baru';
+                btn.style.color = '#888';
+                btn.style.borderColor = '#444';
+            }, 1500);
+        });
+
+        // Proteksi tambahan jika pengguna menggunakan smartphone (touch)
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('Maaf, ruang ini sudah dikunci permanen. Pemilik hati tidak lagi menerima tamu.');
+        });
+    </script>
+</body>
+</html>
